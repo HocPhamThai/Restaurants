@@ -1,6 +1,27 @@
-@Restaurants.API_HostAddress = http://localhost:5144
+@Restaurants.API_HostAddress = https://localhost:7241
 
-GET {{Restaurants.API_HostAddress}}/api/weatherforecast/example
-Accept: application/json
+@max=0
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/23/example?max={{max}}
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/currentDay
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/weatherforecast
+Content-Type: application/json
+
+"HocLord"
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/weatherforecast/generate?count=0
+Content-Type: application/json
+
+{
+  "min": 35,
+  "max": 28
+}
 
 ###
