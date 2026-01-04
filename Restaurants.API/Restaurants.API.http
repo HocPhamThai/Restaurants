@@ -16,12 +16,12 @@ Content-Type: application/json
 
 ###
 
-POST {{Restaurants.API_HostAddress}}/api/weatherforecast/generate?count=0
+POST {{Restaurants.API_HostAddress}}/api/weatherforecast/generate?count=5
 Content-Type: application/json
 
 {
-  "min": 35,
-  "max": 28
+  "min": 28,
+  "max": 35
 }
 
 ###

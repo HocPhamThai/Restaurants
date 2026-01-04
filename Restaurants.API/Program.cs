@@ -1,21 +1,37 @@
+using Restaurants.Infrastructure.Extensions;
 using Restaurants.API.Controllers;
+using Restaurants.Infrastructure.Seeders;
+using System.Threading.Tasks;
+namespace Restaurants.API;
 
-var builder = WebApplication.CreateBuilder(args);
+public class Program
+{
+    public static async Task Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+        // Add services to the container.
 
-builder.Services.AddControllers();
+        builder.Services.AddControllers();
 
-builder.Services.AddScoped<IWeatherForecastService, WeatherForecastService>();
+        builder.Services.AddScoped<IWeatherForecastService, WeatherForecastService>();
 
-var app = builder.Build();
+        builder.Services.AddInfrastructure(builder.Configuration);
 
-// Configure the HTTP request pipeline.
+        var app = builder.Build();
 
-app.UseHttpsRedirection();
+        var scope = app.Services.CreateScope();
+        var seeder = scope.ServiceProvider.GetRequiredService<IRestaurantSeeder>();
 
-app.UseAuthorization();
+        await seeder.Seed();
+        // Configure the HTTP request pipeline.
 
-app.MapControllers();
+        app.UseHttpsRedirection();
 
-app.Run();
+        app.UseAuthorization();
+
+        app.MapControllers();
+
+        app.Run();
+    }
+}
