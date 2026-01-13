@@ -1,7 +1,6 @@
+using Restaurants.Application.Extensions;
 using Restaurants.Infrastructure.Extensions;
-using Restaurants.API.Controllers;
 using Restaurants.Infrastructure.Seeders;
-using System.Threading.Tasks;
 namespace Restaurants.API;
 
 public class Program
@@ -14,8 +13,7 @@ public class Program
 
         builder.Services.AddControllers();
 
-        builder.Services.AddScoped<IWeatherForecastService, WeatherForecastService>();
-
+        builder.Services.AddApplication();
         builder.Services.AddInfrastructure(builder.Configuration);
 
         var app = builder.Build();
